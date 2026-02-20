@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarkari Compress</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top-bar">
+        <div>
+          <h1>Sarkari Compress</h1>
+          <p>Fast, private file compression for government uploads.</p>
+        </div>
+        <button id="themeToggle" class="ghost-btn" aria-label="Toggle theme">🌓</button>
+      </header>
+
+      <section class="card uploader">
+        <label for="fileInput" id="dropZone" class="drop-zone">
+          <input id="fileInput" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.pdf" hidden />
+          <strong>Drop files here</strong>
+          <span>or tap to choose PNG/JPG/WEBP/PDF</span>
+        </label>
+      </section>
+
+      <section class="card controls">
+        <div class="grid">
+          <label>
+            Target size
+            <div class="inline">
+              <input id="targetValue" type="number" min="1" value="100" />
+              <select id="targetUnit">
+                <option value="KB">KB</option>
+                <option value="MB">MB</option>
+              </select>
+            </div>
+          </label>
+
+          <label>
+            Quality <span id="qualityLabel">80</span>
+            <input id="qualitySlider" type="range" min="0" max="100" value="80" />
+          </label>
+
+          <label>
+            Resize max width (px)
+            <input id="resizeInput" type="number" min="0" value="1600" />
+          </label>
+
+          <label>
+            PDF DPI
+            <input id="dpiInput" type="number" min="72" max="300" value="144" />
+          </label>
+        </div>
+
+        <div class="preset-row">
+          <button class="chip" data-preset="passport">100KB Passport Photo</button>
+          <button class="chip" data-preset="document">200KB Document</button>
+        </div>
+
+        <div class="actions">
+          <button id="compressBtn" class="primary">Compress Files</button>
+          <button id="downloadZipBtn" class="secondary" disabled>Download All ZIP</button>
+        </div>
+        <progress id="progress" value="0" max="100" hidden></progress>
+      </section>
+
+      <section class="card results">
+        <h2>Results</h2>
+        <div id="resultList" class="result-list"></div>
+      </section>
+
+      <section class="card preview">
+        <h2>Image Preview</h2>
+        <div class="preview-grid">
+          <figure>
+            <figcaption>Original</figcaption>
+            <div class="zoom-wrap"><img id="originalPreview" alt="Original preview" /></div>
+          </figure>
+          <figure>
+            <figcaption>Compressed</figcaption>
+            <div class="zoom-wrap"><img id="compressedPreview" alt="Compressed preview" /></div>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
